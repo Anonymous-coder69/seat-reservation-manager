@@ -7,6 +7,7 @@ class Trip:
         self.destination = destination 
         self.date = date 
         self.capacity = capacity
+        self.seats = {f"seat{i}":None for i in range(1,capacity+1)}
     def is_seat_free(self,seat):
         if seats[seat] is None:
             return seat 
@@ -42,10 +43,13 @@ class Trip:
             else:
                 counter = 0 
                 available = []
+        else:
+            return False
         print(seats)
         
-user = Trip(1234,3,3,3,3,3)
-user.find_block(user.number)
+        
+user = Trip(1234,8,3,3,3,3)
+print(user.find_block(user.number))
 #user = Trip("2345",2,3,4,6)
 #user.reserve_seat("seat2",user.id)
 
