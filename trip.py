@@ -46,10 +46,42 @@ class Trip:
         else:
             return False
         print(seats)
-        
+    def release_seats(self,id):
+        released = []
+        for i in seats:
+            if seats[i] == id:
+                released.append(i)
+                seats[i] = None 
+        return released 
+    def free_seats(self):
+        free = []
+        for i in seats:
+            if seats[i] is None:
+                free.append(i)
+        return free 
+    def percentage_filled(self):
+        count = 0
+        for i in seats:
+            if seats[i] is not None:
+                count+=1 
+        return (count/self.capacity)*100
+    def longest_block(self):
+        best = []
+        current = []
+        for seat in seats:              # use self.seats later
+            if seats[seat] is None:
+                current.append(seat)
+                if len(current) > len(best):
+                    best = current[:]   # copy of the current run
+            else:
+                current = []            # taken seat breaks the run
+        return best
+
         
 user = Trip(1234,8,3,3,3,3)
 print(user.find_block(user.number))
 #user = Trip("2345",2,3,4,6)
 #user.reserve_seat("seat2",user.id)
+
+
 
