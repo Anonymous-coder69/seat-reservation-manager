@@ -1,4 +1,4 @@
-seats = {"seat1":None,"seat2":23123,"seat3":None,"seat4":None,"seat5":None,"seat6":None,"seat7":67}
+#seats = {"seat1":None,"seat2":23123,"seat3":None,"seat4":None,"seat5":None,"seat6":None,"seat7":67}
 class Trip:
     def __init__(self,id,number,origin,destination,date,capacity):
         self.id = id 
@@ -9,33 +9,31 @@ class Trip:
         self.capacity = capacity
         self.seats = {f"seat{i}":None for i in range(1,capacity+1)}
     def is_seat_free(self,seat):
-        if seats[seat] is None:
+        if self.seats[seat] is None:
             return seat 
         else:
             return False 
     def reserve_seat(self,seat,id):
         if self.is_seat_free(seat) == False:
-            print("Seat taken.")
-            return False 
+            return False
         else:
-            seats[seat] = id
-            print(seats)
+            self.seats[seat] = id
+            return True
     def find_block(self,number_of_persons):
         counter = 0
         available = []
         ids = []
-        for i in seats:
-            if seats[i] is None:
+        for i in self.seats:
+            if self.seats[i] is None:
                 counter+=1
                 available.append(i)
                 if counter == number_of_persons:
                     count = 0
-                    #break 
                     for i in range (1,number_of_persons+1):
                         id = int(input("Enter id:"))
                         ids.append(id)
                     for i in available:
-                        seats[i] = ids[count]
+                        self.seats[i] = ids[count]
                         count+=1
                     break
 
@@ -45,43 +43,41 @@ class Trip:
                 available = []
         else:
             return False
-        print(seats)
+        return available
     def release_seats(self,id):
         released = []
-        for i in seats:
-            if seats[i] == id:
+        for i in self.seats:
+            if self.seats[i] == id:
                 released.append(i)
-                seats[i] = None 
+                self.seats[i] = None 
         return released 
     def free_seats(self):
         free = []
-        for i in seats:
-            if seats[i] is None:
+        for i in self.seats:
+            if self.seats[i] is None:
                 free.append(i)
         return free 
     def percentage_filled(self):
         count = 0
-        for i in seats:
-            if seats[i] is not None:
+        for i in self.seats:
+            if self.seats[i] is not None:
                 count+=1 
         return (count/self.capacity)*100
     def longest_block(self):
         best = []
         current = []
-        for seat in seats:              # use self.seats later
-            if seats[seat] is None:
+        for seat in self.seats:            
+            if self.seats[seat] is None:
                 current.append(seat)
                 if len(current) > len(best):
-                    best = current[:]   # copy of the current run
-            else:
-                current = []            # taken seat breaks the run
+                    best = current[:] 
+            else:  
+                current = []            
         return best
 
         
-user = Trip(1234,8,3,3,3,3)
-print(user.find_block(user.number))
+#user = Trip(1234,8,3,3,3,3)
+#print(user.find_block(user.number))
 #user = Trip("2345",2,3,4,6)
 #user.reserve_seat("seat2",user.id)
-
-
 
