@@ -29,16 +29,19 @@ def button(trip_id):
     btn.pack()
 
 
-def entry():
+def entry(trip, seat, seat_buttons):
    entry_frame = Frame(win, bg="grey", bd=10,relief = "groove")
    entry_frame.place(x=500, y=100, width=200, height=130)
    Label(entry_frame,text="Enter ID:",bg = "grey").pack()
    user = Entry(entry_frame,relief = "groove")
    user.pack()
 
+   error_label = Label(entry_frame, bg="grey", fg="red")
+   error_label.pack()
 
    Button(entry_frame,text="Sumbit",width = 12,relief = "groove",
-          command = lambda:submit(entry_frame,user)).pack(side = "right",anchor = "nw")
+          command = lambda:submit(entry_frame, user, trip, seat, seat_buttons, error_label)
+          ).pack(side = "right",anchor = "nw")
 
    
    Button(entry_frame,text="Cancel",width = 12,relief ="groove",
@@ -50,16 +53,26 @@ def cancel(frame):
    frame.destroy()
 
 
-def submit(frame,entry):
-   try:
-      int(entry.get())
-      frame.destroy()
-      return True
-   except:
-      Label(frame,text = "Must be an interger.",bg="grey",fg="red",width = 20,
-            font = ("Aririal",10,"bold")).place(x=10,y=80)
-   
+def submit(frame, entry, trip, seat, seat_buttons, error_label):
+    try:
+        user_id = int(entry.get())
 
+    except ValueError:
+        error_label.config(text="Must be an integer.")
+        return
+
+    success = trip.reserve_seat(seat, user_id)
+
+    if success:
+        seat_buttons[seat].config(
+            text=f"{seat}: Reserved",
+            bg="red"
+        )
+
+        frame.destroy()
+
+    else:
+        error_label.config(text="Seat is already reserved.")
 
 
 def show_trip_info(trip_id):
@@ -76,13 +89,22 @@ def show_trip_info(trip_id):
             x = 20
             y= 20  
             for seat_number, seat_value in value.items():#loop through seat,status for each seat
-             seat_buttons[seat_number] = seat_value
+
+             if seat_value is None:
+              status = "Available"
+              color = "green"
+             else:
+              status = "Reserved"
+              color = "red"
+
+
              btn = Button(
                 win,
-                text=f"{seat_number}: {seat_value}"
-             ,command = entry
+                text=f"{seat_number}: {status}",bg=color
+             ,command = lambda s=seat_number: entry(trip, s, seat_buttons)
              )
              btn.place(x=x,y=y)#create a button for each seat with its current status
+             seat_buttons[seat_number] = btn#store each button in a dictionary
 
              y+=30
              if y>400:
@@ -103,6 +125,54 @@ def show_trip_info(trip_id):
     Button(win, text="Back", command=show_trips,width = 15).place(x=1070,y=15)#calls show_trip
     ttk.Separator(win, orient="vertical").place(x=800, y=0, height=2230)
     ttk.Separator(win,orient = "horizontal").place(x=800, y=350, width=2230)
+    Button(win,text="Cancel a reservation",command = lambda  :cancel_a_reservation(trip,seat_buttons)
+                        #command = lambda:cancel_a_reservation(frame=entry_frame,entry, trip, seat, seat_buttons, error_label)
+                        # trip, seat, seat_buttons, error_label
+                        ).place(x=800,y=360)
+
+
+def cancel_a_reservation(trip,seat_buttons):
+    #frame, entry, trip, seat, seat_buttons, error_label
+    entry_frame = Frame(win, bg="grey", bd=10,relief = "groove")
+    entry_frame.place(x=500, y=100, width=200, height=130)
+    Label(entry_frame,text="Enter ID:",bg = "grey").pack()
+    user = Entry(entry_frame,relief = "groove")
+    user.pack()
+    error_label = Label(entry_frame, bg="grey", fg="red")
+    error_label.pack()
+    Button(entry_frame,text="Sumbit",width = 12,relief = "groove",
+              command = lambda:submit_cancel(entry_frame, user, trip, seat_buttons,
+                                       error_label)
+              ).pack(side = "right",anchor = "nw")
+    
+       
+    Button(entry_frame,text="Cancel",width = 12,relief ="groove",
+              command = lambda:cancel(entry_frame)).pack(side = "left",anchor = "ne")
+
+def submit_cancel(frame, entry, trip, seat_buttons, error_label):
+
+    try:
+        user_id = int(entry.get())
+
+    except ValueError:
+        error_label.config(text="Must be an integer.")
+        return
+
+    released = trip.release_seats(user_id)
+
+    if released:
+
+        for seat in released:
+            seat_buttons[seat].config(
+                text=f"{seat}: Available",
+                bg="green",
+                state="normal"
+            )
+
+        frame.destroy()
+
+    else:
+        error_label.config(text="No reservation found.")
 
 
 

@@ -17,8 +17,11 @@ class Trip:
         if self.is_seat_free(seat) == False:
             return False
         else:
-            self.seats[seat] = id
-            return True
+            try:
+             self.seats[seat] = int(id)
+             return True
+            except:
+                return False
     def find_block(self,number_of_persons):
         counter = 0
         available = []
@@ -50,6 +53,7 @@ class Trip:
             if self.seats[i] == id:
                 released.append(i)
                 self.seats[i] = None 
+                #return True
         return released 
     def free_seats(self):
         free = []
