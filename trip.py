@@ -22,21 +22,21 @@ class Trip:
              return True
             except:
                 return False
-    def find_block(self,number_of_persons):
+    def find_block(self,number_of_persons,ids):
         counter = 0
         available = []
-        ids = []
+        #ids = []
         for i in self.seats:
             if self.seats[i] is None:
                 counter+=1
                 available.append(i)
                 if counter == number_of_persons:
                     count = 0
-                    for i in range (1,number_of_persons+1):
-                        id = int(input("Enter id:"))
-                        ids.append(id)
+                    #for i in range (1,number_of_persons+1):
+                        #id = int(input("Enter id:"))
+                        #ids.append(id)
                     for i in available:
-                        self.seats[i] = ids[count]
+                        self.seats[i] = int(ids[count])
                         count+=1
                     break
 

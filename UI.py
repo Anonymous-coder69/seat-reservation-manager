@@ -129,6 +129,8 @@ def show_trip_info(trip_id):
                         #command = lambda:cancel_a_reservation(frame=entry_frame,entry, trip, seat, seat_buttons, error_label)
                         # trip, seat, seat_buttons, error_label
                         ).place(x=800,y=360)
+    Button(win,text="Group reservation",command = lambda:group_reservation(trip,seat_buttons)
+                            ).place(x=800,y=400)
 
 
 def cancel_a_reservation(trip,seat_buttons):
@@ -148,7 +150,7 @@ def cancel_a_reservation(trip,seat_buttons):
        
     Button(entry_frame,text="Cancel",width = 12,relief ="groove",
               command = lambda:cancel(entry_frame)).pack(side = "left",anchor = "ne")
-
+    
 def submit_cancel(frame, entry, trip, seat_buttons, error_label):
 
     try:
@@ -173,6 +175,50 @@ def submit_cancel(frame, entry, trip, seat_buttons, error_label):
 
     else:
         error_label.config(text="No reservation found.")
+def group_reservation(trip,seat_buttons):
+       entry_frame = Frame(win, bg="grey", bd=10,relief = "groove")
+       entry_frame.place(x=500, y=100, width=200, height=130)
+       Label(entry_frame,text="Enter IDs sperated by spaces:\n(ex 101 102 103)",bg = "grey").pack()
+       user = Entry(entry_frame,relief = "groove")
+       user.pack()
+       error_label = Label(entry_frame, bg="grey", fg="red")
+       error_label.pack()
+       Button(entry_frame,text="Sumbit",width = 12,relief = "groove",
+                 command = lambda:submit_group_reservation(entry_frame,user,trip,error_label,seat_buttons)
+                 ).pack(side = "right",anchor = "nw")
+       
+          
+       Button(entry_frame,text="Cancel",width = 12,relief ="groove",
+                 command = lambda:cancel(entry_frame)).pack(side = "left",anchor = "ne")
+def submit_group_reservation(frame,entry,trip,error_label,seat_buttons):
+     passengers_ids = entry.get().split()
+     try:
+         #trip.find_block(len(passengers_ids),passengers_ids)
+         for i in passengers_ids:
+             int(i)
+     except ValueError:
+         error_label.config(text="Must be consecutive integers.")
+         return
+     group = trip.find_block(len(passengers_ids),passengers_ids)
+     if group:
+         for seat in group:
+             seat_buttons[seat].config(
+                             text=f"{seat}: Reserved",
+                             bg="red",
+                             state="normal"
+                         )
+             
+         frame.destroy()
+     else:
+          error_label.config(text="No group reservations available.")
+             
+         
+         
+         
+
+    
+    
+   
 
 
 
