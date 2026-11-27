@@ -36,7 +36,7 @@ class Trip:
                         #id = int(input("Enter id:"))
                         #ids.append(id)
                     for i in available:
-                        self.seats[i] = int(ids[count])
+                        self.seats[i] = ids[count]
                         count+=1
                     break
 

@@ -131,6 +131,8 @@ def show_trip_info(trip_id):
                         ).place(x=800,y=360)
     Button(win,text="Group reservation",command = lambda:group_reservation(trip,seat_buttons)
                             ).place(x=800,y=400)
+    Button(win,text="Cancel Group reservation",command = lambda:cancel_group_reservation(trip,seat_buttons)
+                                ).place(x=920,y=360)
 
 
 def cancel_a_reservation(trip,seat_buttons):
@@ -212,8 +214,45 @@ def submit_group_reservation(frame,entry,trip,error_label,seat_buttons):
      else:
           error_label.config(text="No group reservations available.")
              
-         
-         
+
+def cancel_group_reservation(trip,seat_buttons):
+              entry_frame = Frame(win, bg="grey", bd=10,relief = "groove")
+              entry_frame.place(x=500, y=100, width=200, height=130)
+              Label(entry_frame,text="Enter IDs sperated by spaces:\n(ex 101 102 103)",bg = "grey").pack()
+              user = Entry(entry_frame,relief = "groove")
+              user.pack()
+              error_label = Label(entry_frame, bg="grey", fg="red")
+              error_label.pack()
+              Button(entry_frame,text="Sumbit",width = 12,relief = "groove",
+                        command = lambda:submit_cancel_group(entry_frame,user,trip,error_label,seat_buttons)
+                        ).pack(side = "right",anchor = "nw")
+              Button(entry_frame,text="Cancel",width = 12,relief ="groove",
+                               command = lambda:cancel(entry_frame)).pack(side = "left",anchor = "ne")
+              
+def submit_cancel_group(frame,entry,trip,error_label,seat_buttons):
+     passengers_ids = entry.get().split() 
+     try:
+      for i in passengers_ids:
+          int(i)
+     except ValueError:
+              error_label.config(text="Must be consecutive integers.")
+              return
+     for i in passengers_ids:
+            released = trip.release_seats(i)
+            
+            if released:
+            
+                    for seat in released:
+                        seat_buttons[seat].config(
+                            text=f"{seat}: Available",
+                            bg="green",
+                            state="normal"
+                        )
+            
+                    frame.destroy()
+            
+            else:
+                    error_label.config(text="No reservation found.")
          
 
     
