@@ -147,7 +147,7 @@ This README does not include completed test results. Run the application and rec
 | Oliver Farah | Trip list and trip screens, seat buttons, single and group reserve and cancel dialogs, `Trip` class, sample trips | `UI.py` functions (`show_trips`, `button`, `show_trip_info`, `entry`, `submit`, `cancel_a_reservation`, `submit_cancel`, `group_reservation`, `submit_group_reservation`, `cancel_group_reservation`, `submit_cancel_group`, `clear_window`, `cancel`); `Trip` methods; `available_trips` |
 | Mike Daher | Reservation records and rules (unique IDs, fares, group validation), trip report, Save/Load | `ReservationManager` methods (`add_trip`, `set_fare`, `reserve_seat`, `reserve_group`, `cancel_reservation`, `cancel_group`, `trip_report`); `save_data`; `load_data` |
 
-
+Shared work: connecting the interface to the "reservation_sustem.py" and "storage.py".
 ## AI use
 
 See `AI_USE.md` for each student's statement.
