@@ -1,6 +1,6 @@
 # Transport Seat Reservation Manager
 
-A Python 3 application with a tkinter window for reserving and cancelling seats on transport trips. Built for CSC243/BIF243 (Fall 2026) by [FILL IN: Student A] and [FILL IN: Student B].
+A Python 3 application with a tkinter window for reserving and cancelling seats on transport trips. Built for CSC243/BIF243 (Fall 2026) by Oliver Farah and [FILL IN: Student B].
 
 ## Features
 
