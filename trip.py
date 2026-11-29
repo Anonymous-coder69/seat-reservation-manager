@@ -1,5 +1,4 @@
 #seats = {"seat1":None,"seat2":23123,"seat3":None,"seat4":None,"seat5":None,"seat6":None,"seat7":67}
-from reservation_system import reservationManager
 class Trip:
     def __init__(self,id,number,origin,destination,date,capacity):
         self.id = id 
