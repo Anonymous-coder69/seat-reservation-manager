@@ -7,7 +7,7 @@ from trip import Trip #loads the trip class from the reservation_system file
 def save_data(manager, filename="reservations.json"):
     #turn the objects into plain dictionaries/lists that JSON understands
     data = {
-        "next_id": manager.next_id,
+       # "next_id": manager.next_id,
         "trips": [
             {
                 "id": t.id,
@@ -47,5 +47,5 @@ def load_data(manager, filename="reservations.json"):
 
     #JSON turns the integer keys 1, 2, 3 into "1", "2", "3": convert back
     manager.reservations = {int(k): v for k, v in data["reservations"].items()}
-    manager.next_id = data["next_id"]
+    #manager.next_id = data["next_id"]
     return True

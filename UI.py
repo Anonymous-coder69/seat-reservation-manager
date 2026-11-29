@@ -3,7 +3,15 @@ from tkinter import *
 from tkinter import ttk
 from trips_available import available_trips
 from trip import Trip
+from reservation_system import ReservationManager   # use your real file names
+from storage import save_data, load_data
 win = Tk()
+
+manager = ReservationManager()
+for trip in available_trips.values():
+    manager.add_trip(trip, 10)      # placeholder fare, put your real ones here
+
+load_data(manager)   # does nothing on first run; later it fills manager.trips with the saved seats
 win.geometry("1200x500")
 win.title("Transport Seat Reservation Manager")
 win.config(bg="lightgrey")
@@ -18,15 +26,17 @@ def clear_window():
 
 
 def button(trip_id):
-    btn = Button(win,text=f"{trip_id}:{available_trips[trip_id].origin}→{available_trips[trip_id].destination}",
-                       background = "grey",
-                       foreground="black",font=("Arial",30,"bold"),
-                       relief= "raised",bd = 8,activebackground="lightgrey",
-                       activeforeground="blue",padx=0,pady=0,width = 25,command = lambda:show_trip_info(trip_id))
+    t = manager.trips[trip_id]
+    btn = Button(win, text=f"{trip_id}:{t.origin}→{t.destination}",
+                 background="grey",
+                 foreground="black", font=("Arial", 30, "bold"),
+                 relief="raised", bd=8, activebackground="lightgrey",
+                 activeforeground="blue", padx=0, pady=0, width=25,
+                 command=lambda: show_trip_info(trip_id))
+    btn.pack()
     #command = lamda is how each button gets a specific trip scope
     #here the command is going to call show_trip_info then pass the specific trip as parameter
     #then show_trip_info is going to loop though all the attributes of set trip and display each as a label
-    btn.pack()
 
 
 def entry(trip, seat, seat_buttons):
@@ -56,29 +66,24 @@ def cancel(frame):
 def submit(frame, entry, trip, seat, seat_buttons, error_label):
     try:
         user_id = int(entry.get())
-
     except ValueError:
         error_label.config(text="Must be an integer.")
         return
 
-    success = trip.reserve_seat(seat, user_id)
-
-    if success:
-        seat_buttons[seat].config(
-            text=f"{seat}: Reserved",
-            bg="red"
-        )
-
+    if manager.reserve_seat(trip.id, seat, user_id):
+        seat_buttons[seat].config(text=f"{seat}: Reserved", bg="red")
+        save_data(manager)
         frame.destroy()
-
+    elif user_id in manager.reservations:
+        error_label.config(text="ID already used.")
     else:
         error_label.config(text="Seat is already reserved.")
 
-
 def show_trip_info(trip_id):
     clear_window()
+    trip = manager.trips[trip_id]
 
-    trip = available_trips[trip_id]#retreives an existing object
+    #trip = available_trips[trip_id]#retreives an existing object
     Lx = 800
     Ly = 40
     seat_buttons = {}
@@ -161,7 +166,16 @@ def submit_cancel(frame, entry, trip, seat_buttons, error_label):
     except ValueError:
         error_label.config(text="Must be an integer.")
         return
+    res = manager.reservations.get(user_id)
+    if res is None or res["trip_id"] != trip.id:
+        error_label.config(text="No reservation found.")
+        return
 
+    for seat in manager.cancel_reservation(user_id):
+        seat_buttons[seat].config(text=f"{seat}: Available", bg="green")
+    save_data(manager)
+    frame.destroy()
+'''
     released = trip.release_seats(user_id)
 
     if released:
@@ -177,6 +191,7 @@ def submit_cancel(frame, entry, trip, seat_buttons, error_label):
 
     else:
         error_label.config(text="No reservation found.")
+'''
 def group_reservation(trip,seat_buttons):
        entry_frame = Frame(win, bg="grey", bd=10,relief = "groove")
        entry_frame.place(x=500, y=100, width=200, height=130)
@@ -201,6 +216,15 @@ def submit_group_reservation(frame,entry,trip,error_label,seat_buttons):
      except ValueError:
          error_label.config(text="Must be consecutive integers.")
          return
+     group = manager.reserve_group(trip.id, passengers_ids)
+     if group:
+        for seat in group:
+            seat_buttons[seat].config(text=f"{seat}: Reserved", bg="red")
+        save_data(manager)
+        frame.destroy()
+     else:
+        error_label.config(text="No free block, or an ID is already used.")
+     '''
      group = trip.find_block(len(passengers_ids),passengers_ids)
      if group:
          for seat in group:
@@ -213,7 +237,7 @@ def submit_group_reservation(frame,entry,trip,error_label,seat_buttons):
          frame.destroy()
      else:
           error_label.config(text="No group reservations available.")
-             
+             '''
 
 def cancel_group_reservation(trip,seat_buttons):
               entry_frame = Frame(win, bg="grey", bd=10,relief = "groove")
@@ -237,6 +261,20 @@ def submit_cancel_group(frame,entry,trip,error_label,seat_buttons):
      except ValueError:
               error_label.config(text="Must be consecutive integers.")
               return
+     released = []
+     for i in passengers_ids:
+        res = manager.reservations.get(int(i))
+        if res and res["trip_id"] == trip.id:
+            released += manager.cancel_reservation(i)
+
+     if released:
+        for seat in released:
+            seat_buttons[seat].config(text=f"{seat}: Available", bg="green")
+        save_data(manager)
+        frame.destroy()
+     else:
+        error_label.config(text="No reservation found.")
+     '''
      for i in passengers_ids:
             released = trip.release_seats(i)
             
@@ -253,8 +291,7 @@ def submit_cancel_group(frame,entry,trip,error_label,seat_buttons):
             
             else:
                     error_label.config(text="No reservation found.")
-         
-
+'''
     
     
    
@@ -274,7 +311,7 @@ def show_trips():
     )
     label.pack(side="top", anchor="center")
 
-    for i in available_trips:#loops through dictionary keys
+    for i in manager.trips:#loops through dictionary keys
         button(i)#creates a button for each key
 
 
