@@ -1,7 +1,7 @@
 import json
 import os
 
-from reservation_system import Trip
+from reservation_system import Trip #loads the trip class from the reservation_system file
 
 
 def save_data(manager, filename="reservations.json"):
