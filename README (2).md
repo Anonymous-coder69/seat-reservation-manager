@@ -1,6 +1,6 @@
 # Transport Seat Reservation Manager
 
-A Python 3 application with a tkinter window for reserving and cancelling seats on transport trips. Built for CSC243/BIF243 (Fall 2026) by [FILL IN: Student A] and [FILL IN: Student B].
+A Python 3 application with a tkinter window for reserving and cancelling seats on transport trips. Built for CSC243/BIF243 (Fall 2026) by Oliver Farah and [FILL IN: Student B].
 
 ## Features
 
@@ -146,7 +146,7 @@ Each test is recorded with its input, expected result, actual result and pass/fa
 
 | Student | Feature(s) | Functions / methods | Tests | GitHub issues and pull requests |
 |---|---|---|---|---|
-| [FILL IN: Student A] | Trip list and trip screens, seat buttons, single and group reserve and cancel dialogs, `Trip` class, sample trips | `UI.py` functions (`show_trips`, `button`, `show_trip_info`, `entry`, `submit`, `cancel_a_reservation`, `submit_cancel`, `group_reservation`, `submit_group_reservation`, `cancel_group_reservation`, `submit_cancel_group`, `clear_window`, `cancel`); `Trip` methods; `available_trips` | [FILL IN] | [FILL IN: links] |
+| Oliver Farah | Trip list and trip screens, seat buttons, single and group reserve and cancel dialogs, `Trip` class, sample trips | `UI.py` functions (`show_trips`, `button`, `show_trip_info`, `entry`, `submit`, `cancel_a_reservation`, `submit_cancel`, `group_reservation`, `submit_group_reservation`, `cancel_group_reservation`, `submit_cancel_group`, `clear_window`, `cancel`); `Trip` methods; `available_trips` | [FILL IN] | [FILL IN: links] |
 | [FILL IN: Student B] | Reservation records and rules (unique IDs, fares, group validation), trip report, Save/Load | `ReservationManager` methods (`add_trip`, `set_fare`, `reserve_seat`, `reserve_group`, `cancel_reservation`, `cancel_group`, `trip_report`); `save_data`; `load_data` | [FILL IN] | [FILL IN: links] |
 
 Shared work: [FILL IN: for example connecting the interface to `ReservationManager` and `storage.py`, testing and combining the code].
