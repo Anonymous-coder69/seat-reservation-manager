@@ -17,7 +17,7 @@
 
 ## How we checked the AI's help
 
-We ran the program and tested the changed parts (save, load, release all seats) before committing them. [Add specifics.]
+We ran the program and tested the changed parts (save, load, release all seats) before committing them.
 
 ## Individual statements
 
