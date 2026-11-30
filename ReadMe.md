@@ -138,7 +138,12 @@ A rejected action leaves all existing records unchanged. `ReservationManager` ch
 
 ## Testing
 
-This README does not include completed test results. Run the application and record the actual input, expected result, observed result, and pass/fail status for each test before reporting testing outcomes. Do not mark a test as passed unless it has been run and verified.
+tested the command of the buttons.
+tested the storage in the json file. 
+tested single_reservation group reservations and cancel for each category.
+tested invalid inputs.
+
+
 
 ## Who did what
 
