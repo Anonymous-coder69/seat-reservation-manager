@@ -139,8 +139,11 @@ A rejected action leaves all existing records unchanged. `ReservationManager` ch
 ## Testing
 
 tested the command of the buttons.
+
 tested the storage in the json file. 
+
 tested single_reservation group reservations and cancel for each category.
+
 tested invalid inputs.
 
 
