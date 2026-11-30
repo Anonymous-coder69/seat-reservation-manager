@@ -28,5 +28,5 @@ We ran the program and tested the changed parts (save, load, release all seats) 
 
 **Mike Daher**
 - Files I wrote: reservation_system.py and storage.py
-- AI help I used: debugging and testing 
+- AI help I used: debugging and testing and saving seats in the ui json 
 - [ ] I can explain every part of the code I am credited with in the README.
