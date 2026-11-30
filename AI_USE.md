@@ -22,8 +22,8 @@ We ran the program and tested the changed parts (save, load, release all seats) 
 ## Individual statements
 
 **Oliver Farah**
-- Files I wrote: [list]
-- AI help I used: [list, or "none"]
+- Files I wrote: UI.py,trip.py,trip_availables.py
+- AI help I used: saving the seats in the ui to json
 - [ ] I can explain every part of the code I am credited with in the README.
 
 **Mike Daher**
